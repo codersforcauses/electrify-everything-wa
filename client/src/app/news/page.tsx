@@ -1,9 +1,16 @@
 "use client";
 
+import { Inter as FontSans } from "next/font/google";
+
 import { ContentCard } from "@/components/content-card";
 import { NewsHero } from "@/components/news-hero";
 import { NewsList } from "@/components/news-list";
 import { formatPublishedDate, useNews } from "@/hooks/news";
+
+const fontSans = FontSans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+});
 
 export default function NewsPage() {
   const { data: articles = [], isError, isLoading } = useNews();
