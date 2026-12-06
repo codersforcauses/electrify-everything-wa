@@ -7,15 +7,25 @@ import { useState } from "react";
 const navLinks = [
   {
     label: "about us",
-    children: ["about EEWA", "news", "contact us"],
+    children: [
+      { name: "about EEWA", link: "about" },
+      { name: "news", link: "news" },
+      { name: "contact us", link: "contact" },
+    ],
   },
   {
     label: "get involved",
-    children: ["events", "join a community group"],
+    children: [
+      { name: "events", link: "events" },
+      { name: "join a community group", link: "join-community-group" },
+    ],
   },
   {
     label: "go electric",
-    children: ["wa savings", "resources"],
+    children: [
+      { name: "wa savings", link: "wa-savings" },
+      { name: "resources", link: "resources" },
+    ],
   },
 ];
 
@@ -70,11 +80,11 @@ export default function Navbar() {
               >
                 {nav.children.map((child) => (
                   <Link
-                    key={child}
-                    href={`/${child.replace(/ /g, "-")}`}
+                    key={child.link}
+                    href={`/${child.link}`}
                     className="block px-4 py-3 text-center hover:text-[#FFF4A3]"
                   >
-                    {child}
+                    {child.name}
                   </Link>
                 ))}
               </div>
@@ -119,12 +129,12 @@ export default function Navbar() {
               <div className="flex flex-col">
                 {nav.children.map((child) => (
                   <Link
-                    key={child}
-                    href={`/${child.replace(/ /g, "-")}`}
+                    key={child.link}
+                    href={`/${child.link}`}
                     className="px-6 py-2 text-base hover:text-[#FFF4A3]"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    {child}
+                    {child.name}
                   </Link>
                 ))}
               </div>
