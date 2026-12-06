@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 
 import Providers from "@/components/main/providers";
+import Footer from "@/components/ui/footer";
 import Navbar from "@/components/ui/Navbar";
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default function RootLayout({
           <Providers>
             <Navbar />
             {children}
+            <Footer />
           </Providers>
         </main>
       </body>
