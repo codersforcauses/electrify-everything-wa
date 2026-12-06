@@ -1,13 +1,14 @@
+"use client";
+
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/router";
+import { useParams } from "next/navigation";
 
 import { useNewsArticle } from "@/hooks/news";
 
 export default function ArticlePage() {
-  const router = useRouter();
-  const { id } = router.query;
+  const { id } = useParams();
 
   const { data: article, isLoading, error } = useNewsArticle(id as string);
 

@@ -1,24 +1,22 @@
+"use client";
+
 import { Inter as FontSans } from "next/font/google";
 
 import { ContentCard } from "@/components/content-card";
+import { NewsList } from "@/components/news-list";
 import { formatPublishedDate, useNews } from "@/hooks/news";
-
-import { NewsHero } from "./news-hero";
-import { NewsList } from "./news-list";
 
 const fontSans = FontSans({
   subsets: ["latin"],
   variable: "--font-sans",
 });
 
-export default function NewsPage() {
+export default function NewsClient() {
   const { data: articles = [], isError, isLoading } = useNews();
   const [featuredArticle, ...otherArticles] = articles;
 
   return (
     <>
-      <NewsHero />
-
       {isLoading ? (
         <section className="mx-auto max-w-7xl px-6 py-12">
           <p className={`font-sans text-muted-foreground ${fontSans.variable}`}>

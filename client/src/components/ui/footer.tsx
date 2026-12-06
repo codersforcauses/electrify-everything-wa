@@ -121,8 +121,8 @@ export default function Footer() {
       {/* copyright bar */}
       <div className="relative border-t border-gray-200 bg-gray-50 py-4">
         <p className="text-center text-xs text-gray-500">
-          Copyright © {new Date().getFullYear()}, electrifyeverythingwa.org,
-          All Rights Reserved.
+          Copyright © {new Date().getFullYear()}, electrifyeverythingwa.org, All
+          Rights Reserved.
         </p>
       </div>
     </footer>
