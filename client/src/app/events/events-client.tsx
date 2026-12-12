@@ -1,10 +1,11 @@
+"use client";
 import { Calendar, Filter } from "lucide-react";
 import { useState } from "react";
 
+import EventCard from "@/components/eventCard";
 import { EventTypeFilter, useEvents } from "@/hooks/useEvents";
 
 import Pagination from "../../components/ui/pagination";
-import EventCard from "./eventCard";
 
 const TABS: { key: EventTypeFilter; label: string }[] = [
   { key: "current", label: "Current Events" },
@@ -14,7 +15,7 @@ const TABS: { key: EventTypeFilter; label: string }[] = [
 
 const PAGE_SIZE = 20;
 
-export default function EventsSection() {
+export default function EventsClient() {
   const [activeTab, setActiveTab] = useState<EventTypeFilter>("current");
   const [page, setPage] = useState(1);
 
@@ -35,56 +36,34 @@ export default function EventsSection() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-6xl">
-      {/* Tabs + filter/calendar row */}
-      <div className="mb-8 rounded-2xl bg-amber-100 px-8 py-10">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-[0.8fr_1.2fr]">
-          {/* Left */}
-          <div>
-            <h1 className="max-w-xs text-4xl font-bold leading-tight text-gray-900">
-              Lorem Ipsum Dolor Sit Amet...
-            </h1>
-          </div>
-
-          {/* Right */}
-          <div className="md:pt-8">
-            <p className="max-w-xl text-xl font-semibold leading-8 text-gray-800">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. In
-              gravida turpis purus, at faucibus turpis feugiat quis. Praesent
-              non tortor rutrum, metus. Fusce ac nunc lectus.
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          {TABS.map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => handleTabChange(tab.key)}
-              aria-pressed={activeTab === tab.key}
-              className={`rounded-xl border px-5 py-2 text-sm font-semibold transition-colors ${
-                activeTab === tab.key
-                  ? "border-amber-300 bg-amber-300 text-gray-900"
-                  : "border-amber-200 bg-white text-gray-700 hover:border-amber-300 hover:bg-amber-50"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-
-          {/* Filter button ------- Need to filter component thing latr */}
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        {TABS.map((tab) => (
           <button
+            key={tab.key}
             type="button"
-            className="flex h-10 w-10 cursor-not-allowed items-center justify-center rounded-full border border-amber-200 bg-white text-gray-400 hover:border-amber-300 hover:bg-amber-50"
+            onClick={() => handleTabChange(tab.key)}
+            aria-pressed={activeTab === tab.key}
+            className={`rounded-xl border px-5 py-2 text-sm font-semibold transition-colors ${
+              activeTab === tab.key
+                ? "border-amber-300 bg-amber-300 text-gray-900"
+                : "border-amber-200 bg-white text-gray-700 hover:border-amber-300 hover:bg-amber-50"
+            }`}
           >
-            <Filter className="h-4 w-4" />
+            {tab.label}
           </button>
-        </div>
+        ))}
+
+        {/* Filter button ------- Need to filter component thing latr */}
+        <button
+          type="button"
+          className="flex h-10 w-10 cursor-not-allowed items-center justify-center rounded-full border border-amber-200 bg-white text-gray-400 hover:border-amber-300 hover:bg-amber-50"
+        >
+          <Filter className="h-4 w-4" />
+        </button>
       </div>
       {/* Card container */}
-      <div className="rounded-2xl border-x-2 border-b-2 border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+      <div className="w-full rounded-2xl border-x-2 border-b-2 border-gray-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-6">
           <h2 className="text-2xl font-bold text-gray-900">{activeLabel}</h2>
           <span className="mt-2 block h-1 w-14 rounded-full bg-amber-400" />
@@ -128,7 +107,6 @@ export default function EventsSection() {
           )}
         </div>
       </div>
-      ;
     </div>
   );
 }
