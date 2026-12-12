@@ -24,9 +24,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${montserrat.variable} font-montserrat`}>
       <body>
-        <main className={`${montserrat.variable} font-sans`}>
+        <main>
           <Providers>
             <Navbar />
             {children}

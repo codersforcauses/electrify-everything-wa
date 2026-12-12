@@ -39,7 +39,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="relative z-50 flex items-center justify-between bg-black px-8 py-2 text-white">
+      <nav className="relative z-50 flex items-center justify-between bg-black px-8 py-2 font-sans text-white">
         {/* Logo */}
         <Link href="/">
           <Image
